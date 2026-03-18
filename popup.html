@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Volume Booster</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      width: 260px;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 18px;
+      color: #a78bfa;
+    }
+
+    .toggle-btn {
+      width: 44px;
+      height: 24px;
+      border-radius: 12px;
+      background: #374151;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn.on {
+      background: #7c3aed;
+    }
+
+    .toggle-btn .knob {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: left 0.2s;
+    }
+
+    .toggle-btn.on .knob {
+      left: 23px;
+    }
+
+    .volume-display {
+      text-align: center;
+      font-size: 42px;
+      font-weight: bold;
+      color: #c4b5fd;
+      margin-bottom: 14px;
+    }
+
+    .volume-display .pct {
+      font-size: 18px;
+      color: #a78bfa;
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(to right, #7c3aed var(--val), #374151 var(--val));
+      outline: none;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    input[type=range]:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #a78bfa;
+      box-shadow: 0 0 6px #7c3aed;
+      cursor: pointer;
+    }
+
+    input[type=range]:disabled::-webkit-slider-thumb {
+      cursor: not-allowed;
+    }
+
+    .presets {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .presets button {
+      background: #2d2d44;
+      border: 1px solid #4b4b6a;
+      color: #c4b5fd;
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .presets button:hover:not(:disabled) {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #fff;
+    }
+
+    .presets button.active {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #fff;
+    }
+
+    .presets button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      font-size: 11px;
+      text-align: center;
+      margin-bottom: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .status-msg.ok       { color: #6ee7b7; background: #052e16; }
+    .status-msg.warn     { color: #fcd34d; background: #1c1500; }
+    .status-msg.unavailable { color: #f87171; background: #1f0404; }
+
+    .warning {
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔊 Volume Booster</h1>
+    <button id="toggle" class="toggle-btn on" aria-pressed="true">
+      <span class="knob"></span>
+    </button>
+  </div>
+
+  <div id="status-msg" class="status-msg"></div>
+
+  <div class="volume-display">
+    <span id="display">100</span><span class="pct">%</span>
+  </div>
+
+  <input type="range" id="slider" min="10" max="600" step="0.5" value="100" />
+
+  <div class="presets">
+    <button data-v="50">50%</button>
+    <button data-v="100">100%</button>
+    <button data-v="200">200%</button>
+    <button data-v="400">400%</button>
+    <button data-v="600">600%</button>
+  </div>
+
+  <div class="warning">Volumes acima de 100% podem distorcer o áudio.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerador de Ícones — Volume Booster</title>
+  <style>
+    body { font-family: sans-serif; padding: 30px; background: #1a1a2e; color: #eee; }
+    h1 { color: #a78bfa; margin-bottom: 8px; }
+    p { color: #9ca3af; margin-bottom: 24px; font-size: 14px; }
+    .icons { display: flex; gap: 32px; align-items: flex-end; margin-bottom: 24px; }
+    .icon-wrap { text-align: center; }
+    .icon-wrap span { display: block; font-size: 12px; color: #9ca3af; margin-top: 6px; }
+    .links { display: flex; flex-direction: column; gap: 10px; }
+    a {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #7c3aed;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      width: fit-content;
+    }
+    a:hover { background: #6d28d9; }
+    .note { margin-top: 20px; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <h1>🔊 Gerador de Ícones — Volume Booster</h1>
+  <p>Abre este arquivo no Chrome, baixe os ícones e coloque-os na pasta <code>icons/</code> da extensão.</p>
+
+  <div class="icons">
+    <div class="icon-wrap"><canvas id="c16" width="16" height="16"></canvas><span>16×16</span></div>
+    <div class="icon-wrap"><canvas id="c48" width="48" height="48"></canvas><span>48×48</span></div>
+    <div class="icon-wrap"><canvas id="c128" width="128" height="128"></canvas><span>128×128</span></div>
+  </div>
+
+  <div class="links" id="links"></div>
+
+  <p class="note">
+    Após baixar, adicione ao <code>manifest.json</code>:<br><br>
+    <code>"icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }</code><br>
+    e no bloco <code>"action"</code>:<br>
+    <code>"default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }</code>
+  </p>
+
+  <script>
+    function drawIcon(canvas) {
+      const s = canvas.width;
+      const ctx = canvas.getContext("2d");
+
+      // Background circle
+      const grad = ctx.createRadialGradient(s * 0.5, s * 0.4, 0, s * 0.5, s * 0.5, s * 0.55);
+      grad.addColorStop(0, "#7c3aed");
+      grad.addColorStop(1, "#4c1d95");
+      ctx.beginPath();
+      ctx.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Speaker body
+      const u = s / 16;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.rect(u * 3, u * 5.5, u * 3, u * 5);
+      ctx.fill();
+
+      // Speaker cone
+      ctx.beginPath();
+      ctx.moveTo(u * 6, u * 5.5);
+      ctx.lineTo(u * 10, u * 3);
+      ctx.lineTo(u * 10, u * 13);
+      ctx.lineTo(u * 6, u * 10.5);
+      ctx.closePath();
+      ctx.fill();
+
+      if (s >= 48) {
+        // Sound waves
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = u * 0.9;
+        ctx.lineCap = "round";
+
+        // Wave 1
+        ctx.beginPath();
+        ctx.arc(u * 10.5, u * 8, u * 2, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.stroke();
+
+        // Wave 2
+        ctx.beginPath();
+        ctx.arc(u * 10.5, u * 8, u * 3.5, -Math.PI * 0.4, Math.PI * 0.4);
+        ctx.stroke();
+      }
+    }
+
+    const sizes = [16, 48, 128];
+    const linksEl = document.getElementById("links");
+
+    sizes.forEach((size) => {
+      const canvas = document.getElementById(`c${size}`);
+      drawIcon(canvas);
+
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `icon${size}.png`;
+        a.textContent = `⬇ Baixar icon${size}.png`;
+        linksEl.appendChild(a);
+      });
+    });
+  </script>
+</body>
+</html>

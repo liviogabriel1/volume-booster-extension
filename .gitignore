@@ -1,0 +1,17 @@
+# Arquivos internos de desenvolvimento
+QUESTIONS.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Ícones gerados localmente (gere com tools/create-icon.html)
+icons/
+
+# Empacotamento para Chrome Web Store
+*.zip
+*.crx
